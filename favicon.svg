@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="14" fill="#14100E"/>
+  <rect x="4" y="4" width="56" height="56" rx="11" stroke="#C6933E" stroke-width="1.5" stroke-opacity="0.7"/>
+  <!-- Arcos del Acueducto de Querétaro -->
+  <path d="M12 46V35C12 31.6863 14.6863 29 18 29C21.3137 29 24 31.6863 24 35V46" stroke="#F7F1E7" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M26 46V35C26 31.6863 28.6863 29 32 29C35.3137 29 38 31.6863 38 35V46" stroke="#F7F1E7" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M40 46V35C40 31.6863 42.6863 29 46 29C49.3137 29 52 31.6863 52 35V46" stroke="#F7F1E7" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M10 26H54" stroke="#C6933E" stroke-width="2.2" stroke-linecap="round"/>
+  <!-- Brasa / Flama superior -->
+  <path d="M32 10C32 10 38.5 15.2 38.5 20C38.5 23.2 35.8 25.5 32 25.5C28.2 25.5 25.5 23.2 25.5 20C25.5 17.5 27.1 15.2 28.4 14C28.4 16 29.8 17.2 31.2 17.2C32.7 17.2 33.4 15.8 32 10Z" fill="#A8281C"/>
+  <circle cx="32" cy="20.5" r="2.2" fill="#C6933E"/>
+</svg>
