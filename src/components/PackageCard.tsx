@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Check, Flame, Plus, ShieldCheck, Users } from 'lucide-react';
+import { Check, Flame, Plus, Scale, ShieldCheck, Users } from 'lucide-react';
 import type { HolidayPackage } from '../data/catalog';
 import { useCart } from '../context/CartContext';
 import { assetUrl, buildWhatsAppUrl, formatMXN } from '../lib/whatsapp';
@@ -33,76 +33,81 @@ export function PackageCard({ pkg }: PackageCardProps) {
 
   return (
     <article
-      className={`flex flex-col overflow-hidden rounded-2xl border bg-white transition-shadow ${
+      className={`flex flex-col overflow-hidden rounded-[2px] border bg-white transition-shadow ${
         pkg.isPopular
-          ? 'border-[#C41E1E] shadow-[0_12px_32px_rgba(196,30,30,0.12)] ring-2 ring-[#C41E1E]/20'
-          : 'border-[#E5E0D8] shadow-xs hover:shadow-md'
+          ? 'border-[#8F1D1D] ring-1 ring-[#8F1D1D]/20 shadow-sm'
+          : 'border-[#DDD6CC] shadow-xs hover:shadow-md'
       }`}
     >
-      {/* Banda superior llamativa */}
+      {/* Banda superior */}
       <div
-        className={`flex items-center justify-between px-4 py-2 text-[11.5px] font-bold uppercase tracking-wider text-white ${
-          pkg.isPopular ? 'bg-[#C41E1E]' : 'bg-[#181412]'
+        className={`flex items-center justify-between gap-2 px-4 py-2.5 text-[11.5px] font-bold uppercase tracking-wider text-white ${
+          pkg.isPopular ? 'bg-[#8F1D1D]' : 'bg-[#1A1715]'
         }`}
       >
         <span className="inline-flex items-center gap-1.5">
-          {pkg.isPopular && <Flame className="h-3.5 w-3.5 text-[#FBBF24]" aria-hidden="true" />}
+          {pkg.isPopular && <Flame className="h-3.5 w-3.5 shrink-0 text-[#B8863B]" aria-hidden="true" />}
           {pkg.badge}
         </span>
-        <span className="rounded-full bg-white/15 px-2.5 py-0.5 text-[10.5px]">
+        <span className="shrink-0 rounded-[2px] bg-white/15 px-2 py-0.5 text-[10.5px] font-bold">
           {pkg.savingsLabel}
         </span>
       </div>
 
-      {/* Fotografía */}
-      <div className="relative overflow-hidden bg-[#181412]">
+      {/* Fotografía limpia sin texto encima */}
+      <div className="overflow-hidden bg-[#1A1715]">
         <img
           src={assetUrl(pkg.image)}
           alt={pkg.imageAlt}
           loading="lazy"
           className="aspect-[16/10] w-full object-cover transition-transform duration-500 hover:scale-[1.03]"
         />
-        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent px-4 pb-3 pt-8">
-          <div className="flex flex-wrap items-center justify-between gap-2 text-white">
-            <span className="inline-flex items-center gap-1.5 text-[12.5px] font-bold">
-              <Users className="h-3.5 w-3.5 text-[#FBBF24]" aria-hidden="true" />
-              {pkg.guestsLabel}
-            </span>
-            <span className="rounded-full bg-white/20 px-2.5 py-0.5 text-[11.5px] font-bold backdrop-blur-xs">
-              {pkg.totalMeatLabel}
-            </span>
-          </div>
+      </div>
+
+      {/* Barra técnica de 2 columnas debajo de la foto */}
+      <div className="grid grid-cols-2 divide-x divide-[#DDD6CC] border-y border-[#DDD6CC] bg-[#F4F1EC]">
+        <div className="flex items-center gap-2 px-4 py-2.5 text-[12px] font-bold text-[#1A1715]">
+          <Users className="h-3.5 w-3.5 shrink-0 text-[#8F1D1D]" aria-hidden="true" />
+          <span className="truncate">{pkg.guestsLabel}</span>
+        </div>
+        <div className="flex items-center gap-2 px-4 py-2.5 text-[12px] font-bold text-[#1A1715]">
+          <Scale className="h-3.5 w-3.5 shrink-0 text-[#1B4332]" aria-hidden="true" />
+          <span className="truncate">{pkg.totalMeatLabel}</span>
         </div>
       </div>
 
       {/* Cuerpo comercial */}
       <div className="flex flex-1 flex-col justify-between p-5">
         <div>
-          <h3 className="font-display text-[28px] font-bold uppercase leading-tight tracking-tight text-[#181412]">
+          <h3 className="font-display text-[28px] font-bold uppercase leading-tight tracking-tight text-[#1A1715]">
             {pkg.name}
           </h3>
-          <p className="mt-1 text-[13.5px] leading-snug text-[#57514C]">
+          <p className="mt-1 text-[13.5px] leading-snug text-[#59524C]">
             {pkg.highlightLine}
           </p>
 
-          {/* Bloque Precio Ancla + Micro-costo por persona */}
-          <div className="mt-4 rounded-xl border border-[#E5E0D8] bg-[#F7F5F2] p-3.5">
-            <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <div>
-                <span className="text-[13px] font-medium text-[#57514C] line-through">
-                  Valor individual {formatMXN(pkg.compareAtPrice)}
+          {/* Caja de precio ancla de 2 filas */}
+          <div className="mt-4 rounded-[2px] border border-[#DDD6CC] bg-[#F4F1EC] p-3.5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="text-[12.5px] font-medium text-[#59524C] line-through">
+                Valor individual {formatMXN(pkg.compareAtPrice)}
+              </span>
+              <span className="rounded-[2px] bg-[#EEF5F0] px-2 py-0.5 text-[11px] font-extrabold uppercase tracking-wide text-[#1B4332]">
+                {pkg.savingsLabel}
+              </span>
+            </div>
+
+            <div className="mt-2 flex flex-wrap items-baseline justify-between gap-2">
+              <div className="flex items-baseline gap-1.5">
+                <span className="font-display text-[38px] font-bold leading-none text-[#8F1D1D]">
+                  {formatMXN(pkg.price)}
                 </span>
-                <div className="mt-0.5 flex items-baseline gap-2">
-                  <span className="font-display text-[38px] font-bold leading-none text-[#C41E1E]">
-                    {formatMXN(pkg.price)}
-                  </span>
-                  <span className="text-[12px] font-bold uppercase text-[#57514C]">
-                    MXN
-                  </span>
-                </div>
+                <span className="text-[12px] font-bold uppercase text-[#59524C]">
+                  MXN
+                </span>
               </div>
 
-              <span className="inline-flex items-center rounded-lg bg-[#DCFCE7] px-2.5 py-1 text-[12px] font-extrabold text-[#14532D]">
+              <span className="inline-flex items-center rounded-[2px] border border-[#DDD6CC] bg-white px-2.5 py-1 text-[11.5px] font-bold text-[#1A1715]">
                 Desde {formatMXN(pkg.pricePerPerson)} / persona
               </span>
             </div>
@@ -110,22 +115,22 @@ export function PackageCard({ pkg }: PackageCardProps) {
 
           {/* Lista de cortes incluidos */}
           <div className="mt-4">
-            <p className="text-[11px] font-extrabold uppercase tracking-wider text-[#57514C]">
+            <p className="text-[11px] font-extrabold uppercase tracking-wider text-[#59524C]">
               Qué incluye este paquete:
             </p>
-            <ul className="mt-2 divide-y divide-[#E5E0D8] border-y border-[#E5E0D8]">
+            <ul className="mt-2 divide-y divide-[#DDD6CC] border-y border-[#DDD6CC]">
               {pkg.items.map((line, i) => (
                 <li
                   key={i}
                   className="flex items-center justify-between gap-2 py-2 text-[13.5px]"
                 >
-                  <span className="font-medium text-[#181412]">
-                    <strong className="mr-1.5 font-bold text-[#C41E1E]">
+                  <span className="font-medium text-[#1A1715]">
+                    <strong className="mr-1.5 font-bold text-[#8F1D1D]">
                       {line.qty}x
                     </strong>
                     {line.name}
                   </span>
-                  <span className="shrink-0 font-semibold text-[#57514C]">
+                  <span className="shrink-0 font-semibold text-[#59524C]">
                     {line.weight}
                   </span>
                 </li>
@@ -135,7 +140,7 @@ export function PackageCard({ pkg }: PackageCardProps) {
 
           {/* Extra incluido */}
           <div className="mt-4">
-            <p className="text-[11px] font-extrabold uppercase tracking-wider text-[#14532D]">
+            <p className="text-[11px] font-extrabold uppercase tracking-wider text-[#1B4332]">
               + Elige 1 complemento gratis incluido:
             </p>
             <div className="mt-2 flex flex-wrap gap-1.5">
@@ -144,10 +149,10 @@ export function PackageCard({ pkg }: PackageCardProps) {
                   key={choice}
                   type="button"
                   onClick={() => setSelectedExtra(choice)}
-                  className={`rounded-full px-3 py-1 text-[12px] font-semibold transition-colors ${
+                  className={`rounded-[2px] border px-3 py-1 text-[12px] font-semibold transition-colors ${
                     selectedExtra === choice
-                      ? 'bg-[#181412] text-white'
-                      : 'border border-[#E5E0D8] bg-[#F7F5F2] text-[#181412] hover:border-[#C41E1E]'
+                      ? 'border-[#1A1715] bg-[#1A1715] text-white'
+                      : 'border-[#DDD6CC] bg-[#F4F1EC] text-[#1A1715] hover:border-[#8F1D1D]'
                   }`}
                 >
                   {choice}
@@ -158,12 +163,12 @@ export function PackageCard({ pkg }: PackageCardProps) {
         </div>
 
         {/* CTAs de alta conversión */}
-        <div className="mt-5 space-y-2.5 border-t border-[#E5E0D8] pt-4">
+        <div className="mt-5 space-y-2.5 border-t border-[#DDD6CC] pt-4">
           <a
             href={directWa}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#16A34A] px-4 text-[14.5px] font-bold text-white shadow-xs transition-colors hover:bg-[#15803D]"
+            className="flex h-12 w-full items-center justify-center gap-2 rounded-[2px] bg-[#157347] px-4 text-[14.5px] font-bold text-white shadow-xs transition-colors hover:bg-[#115C39]"
           >
             Pedir esta promo por WhatsApp
           </a>
@@ -177,10 +182,10 @@ export function PackageCard({ pkg }: PackageCardProps) {
                 handleAdd();
               }
             }}
-            className={`flex h-10 w-full items-center justify-center gap-1.5 rounded-xl border text-[13.5px] font-bold transition-colors ${
+            className={`flex h-10 w-full items-center justify-center gap-1.5 rounded-[2px] border-[1.5px] text-[13.5px] font-bold transition-colors ${
               justAdded
-                ? 'border-[#14532D] bg-[#ECFDF5] text-[#14532D]'
-                : 'border-[#C41E1E] bg-white text-[#C41E1E] hover:bg-[#FEF2F2]'
+                ? 'border-[#1B4332] bg-[#1B4332] text-white'
+                : 'border-[#1A1715] bg-white text-[#1A1715] hover:bg-[#1A1715] hover:text-white'
             }`}
           >
             {justAdded ? (
@@ -191,13 +196,13 @@ export function PackageCard({ pkg }: PackageCardProps) {
             ) : (
               <>
                 <Plus className="h-4 w-4" />
-                Agregar y combinar con más cortes
+                Agregar al pedido
               </>
             )}
           </button>
 
-          <p className="flex items-center justify-center gap-1.5 pt-1 text-[11.5px] font-medium text-[#57514C]">
-            <ShieldCheck className="h-3.5 w-3.5 text-[#14532D]" aria-hidden="true" />
+          <p className="flex items-center justify-center gap-1.5 pt-1 text-[11.5px] font-medium text-[#59524C]">
+            <ShieldCheck className="h-3.5 w-3.5 text-[#1B4332]" aria-hidden="true" />
             Empacado al alto vacío · Paga al recibir o SPEI
           </p>
         </div>

@@ -33,14 +33,14 @@ export function SnowfallOverlay({ enabled }: SnowfallOverlayProps) {
     let width = (canvas.width = window.innerWidth);
     let height = (canvas.height = window.innerHeight);
 
-    const flakeCount = width < 640 ? 34 : 58;
+    const flakeCount = width < 640 ? 28 : 46;
     const flakes: SnowflakeParticle[] = Array.from({ length: flakeCount }, () => ({
       x: Math.random() * width,
       y: Math.random() * height,
       radius: 1.8 + Math.random() * 2.8,
       speedY: 0.55 + Math.random() * 1.15,
       speedX: (Math.random() - 0.5) * 0.35,
-      opacity: 0.45 + Math.random() * 0.45,
+      opacity: 0.35 + Math.random() * 0.35,
       wobblePhase: Math.random() * Math.PI * 2,
       wobbleSpeed: 0.012 + Math.random() * 0.018,
     }));
@@ -97,7 +97,7 @@ export function SnowfallOverlay({ enabled }: SnowfallOverlayProps) {
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-40 h-full w-full"
+      className="pointer-events-none fixed inset-0 z-10 h-full w-full"
     />
   );
 }

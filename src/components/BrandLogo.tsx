@@ -5,25 +5,25 @@ interface BrandLogoProps {
 
 export function BrandLogo({ variant = 'dark', compact = false }: BrandLogoProps) {
   const isLight = variant === 'light';
-  const primaryInk = isLight ? '#FFFFFF' : '#181412';
-  const secondaryInk = isLight ? '#D6CFC7' : '#57514C';
+  const primaryInk = isLight ? '#FFFFFF' : '#1A1715';
+  const secondaryInk = isLight ? '#D6CFC7' : '#59524C';
 
   return (
-    <span className="inline-flex items-center gap-2.5 select-none">
+    <span className="inline-flex shrink-0 items-center gap-2.5 whitespace-nowrap select-none">
       <svg
         viewBox="0 0 64 64"
         className="h-10 w-10 shrink-0"
         fill="none"
         aria-hidden="true"
       >
-        <rect x="2" y="2" width="60" height="60" rx="12" fill="#181412" />
+        <rect x="2" y="2" width="60" height="60" rx="3" fill="#1A1715" />
         <rect
           x="3.5"
           y="3.5"
           width="57"
           height="57"
-          rx="10.5"
-          stroke="#C41E1E"
+          rx="2"
+          stroke="#8F1D1D"
           strokeWidth="2"
         />
         {/* Arcos de Querétaro */}
@@ -45,24 +45,24 @@ export function BrandLogo({ variant = 'dark', compact = false }: BrandLogoProps)
           strokeWidth="2.5"
           strokeLinecap="round"
         />
-        <path d="M10 27H54" stroke="#E5E0D8" strokeWidth="2" strokeLinecap="round" />
+        <path d="M10 27H54" stroke="#DDD6CC" strokeWidth="2" strokeLinecap="round" />
         {/* Brasa */}
         <path
           d="M32 10.5C32 10.5 38.5 15.6 38.5 20.4C38.5 23.5 35.8 25.6 32 25.6C28.2 25.6 25.5 23.5 25.5 20.4C25.5 17.9 27.1 15.6 28.4 14.4C28.4 16.4 29.8 17.6 31.2 17.6C32.7 17.6 33.4 16.2 32 10.5Z"
-          fill="#C41E1E"
+          fill="#8F1D1D"
         />
-        <circle cx="32" cy="20.8" r="2.1" fill="#FBBF24" />
+        <circle cx="32" cy="20.8" r="2.1" fill="#B8863B" />
       </svg>
-      <span className="leading-none">
+      <span className="shrink-0 whitespace-nowrap leading-none">
         <span
-          className="block font-display text-[21px] font-bold uppercase tracking-[0.02em] sm:text-[23px]"
+          className="block whitespace-nowrap shrink-0 font-display text-[20px] font-bold uppercase tracking-[0.02em] sm:text-[22px]"
           style={{ color: primaryInk }}
         >
           Brasa Queretana
         </span>
         {!compact && (
           <span
-            className="mt-0.5 block text-[10.5px] font-semibold uppercase tracking-[0.18em]"
+            className="mt-0.5 block whitespace-nowrap shrink-0 text-[10px] font-semibold uppercase tracking-[0.18em]"
             style={{ color: secondaryInk }}
           >
             Cortes Selectos · Querétaro
