@@ -1,142 +1,57 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
-  --font-condensed: "Barlow Condensed", "Arial Narrow", sans-serif;
-  --font-body: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Oswald", "Impact", sans-serif;
+  --font-body: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
 
-  --color-obsidian: #14100E;
-  --color-obsidian-soft: #1D1714;
-  --color-pine: #111D18;
-  --color-pine-card: #172720;
-  --color-parchment: #F6EFE4;
-  --color-parchment-alt: #EDE3D3;
-  --color-ink-dark: #1C1613;
-  --color-ink-muted: #5C4F46;
-  --color-ink-light: #F7F1E7;
-  --color-ink-light-muted: #C2B6A6;
-  --color-ember: #A8281C;
-  --color-ember-hover: #8B1E14;
-  --color-brass: #C6933E;
-  --color-spruce: #1E3F31;
-  --color-wa: #1F9D55;
+  --color-charcoal: #181412;
+  --color-stone-bg: #F7F5F2;
+  --color-border-clean: #E5E0D8;
+  --color-butcher-red: #C41E1E;
+  --color-butcher-red-hover: #9E1616;
+  --color-xmas-green: #14532D;
+  --color-wa-green: #16A34A;
 }
 
 :root {
-  color-scheme: dark light;
-  --bg-obsidian: #14100E;
-  --bg-pine: #111D18;
-  --bg-parchment: #F6EFE4;
-  --bg-parchment-alt: #EDE3D3;
-  --ink-dark: #1C1613;
-  --ink-muted: #5C4F46;
-  --ink-light: #F7F1E7;
-  --ink-light-muted: #C2B6A6;
-  --ember: #A8281C;
-  --ember-hover: #8B1E14;
-  --brass: #C6933E;
-  --spruce: #1E3F31;
-  --wa-green: #1F9D55;
+  color-scheme: light;
+  --font-display: "Oswald", "Impact", sans-serif;
+  --font-body: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
 }
 
 html {
   scroll-behavior: smooth;
   font-family: var(--font-body);
-  background-color: var(--bg-obsidian);
-  color: var(--ink-light);
+  background-color: #FFFFFF;
+  color: #181412;
   -webkit-font-smoothing: antialiased;
 }
 
 body {
   margin: 0;
   overflow-x: hidden;
+  background-color: #FFFFFF;
+  color: #181412;
 }
 
 .font-display {
   font-family: var(--font-display);
 }
 
-.font-condensed {
-  font-family: var(--font-condensed);
-}
-
 .font-body {
   font-family: var(--font-body);
 }
 
-/* Textura sutil de grano artesanal sin imágenes pesadas */
-.grain-surface {
-  position: relative;
-}
-
-.grain-surface::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0.032;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  z-index: 0;
-}
-
-.grain-surface > * {
-  position: relative;
-  z-index: 1;
-}
-
-@keyframes twinkle {
-  0%, 100% {
-    opacity: 0.45;
-    transform: scale(0.92);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.12);
-  }
-}
-
-@keyframes ember-float {
-  0% {
-    transform: translateY(0) scale(1);
-    opacity: 0;
-  }
-  20% {
-    opacity: 0.55;
-  }
-  80% {
-    opacity: 0.25;
-  }
-  100% {
-    transform: translateY(-70px) scale(0.6);
-    opacity: 0;
-  }
-}
-
-.animate-twinkle {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: twinkle 2.8s ease-in-out infinite;
-}
-
-.animate-ember {
-  animation: ember-float 5.5s ease-in infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  .animate-twinkle,
-  .animate-ember {
-    animation: none !important;
-  }
-}
-
-/* Ocultar scrollbar en barras táctiles horizontales de categorías */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }

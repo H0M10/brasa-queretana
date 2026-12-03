@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Check, Plus, Star } from 'lucide-react';
 import type { CatalogProduct } from '../data/catalog';
 import { useCart } from '../context/CartContext';
-import { buildWhatsAppUrl, formatMXN } from '../lib/whatsapp';
+import { assetUrl, buildWhatsAppUrl, formatMXN } from '../lib/whatsapp';
 
 interface ProductCardProps {
   product: CatalogProduct;
@@ -33,116 +33,150 @@ export function ProductCard({ product, categoryLabel }: ProductCardProps) {
   };
 
   const quickWa = buildWhatsAppUrl(
-    `Hola Brasa Queretana, quiero pedir *${product.name}* (${active.label} - ${formatMXN(
+    `Hola Brasa Queretana, quiero pedir la promo de *${product.name}* (${active.label} - ${formatMXN(
       active.price
     )}${active.isPerKg ? '/kg' : ''}).`
   );
 
+  const savings =
+    active.compareAtPrice && active.compareAtPrice > active.price
+      ? active.compareAtPrice - active.price
+      : 0;
+
   return (
-    <article className="flex flex-col justify-between rounded-xl border border-[#1C1613]/14 bg-[#EDE3D3]/65 p-5 transition-colors hover:border-[#A8281C]/45 hover:bg-[#EDE3D3]">
-      <div>
-        <div className="flex items-start justify-between gap-3">
-          <div>
-            {categoryLabel && (
-              <p className="font-condensed text-[11px] font-semibold uppercase tracking-[0.2em] text-[#A8281C]">
-                {categoryLabel}
-              </p>
-            )}
-            <h3 className="mt-1 font-display text-[24px] font-semibold leading-tight text-[#1C1613]">
-              {product.name}
-            </h3>
-          </div>
+    <article className="flex flex-col overflow-hidden rounded-2xl border border-[#E5E0D8] bg-white shadow-xs transition-shadow hover:shadow-md">
+      {/* Fotografía comercial */}
+      <div className="relative overflow-hidden bg-[#181412]">
+        <img
+          src={assetUrl(product.image)}
+          alt={product.name}
+          loading="lazy"
+          className="aspect-[16/10] w-full object-cover transition-transform duration-500 hover:scale-[1.04]"
+        />
+        <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
+          {product.promoBadge && (
+            <span className="rounded-md bg-[#C41E1E] px-2.5 py-1 text-[11px] font-extrabold uppercase tracking-wide text-white shadow">
+              {product.promoBadge}
+            </span>
+          )}
           {product.badge && (
-            <span className="shrink-0 rounded-full border border-[#1E3F31]/25 bg-[#1E3F31]/10 px-2.5 py-0.5 font-condensed text-[11px] font-bold uppercase tracking-[0.14em] text-[#1E3F31]">
+            <span className="rounded-md bg-[#181412]/85 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-white backdrop-blur-xs">
               {product.badge}
             </span>
           )}
         </div>
-
-        <p className="mt-2 text-[14px] leading-relaxed text-[#5C4F46]">
-          {product.tagline}
-        </p>
-
-        {/* Pastillas de gramaje / presentación */}
-        <div className="mt-4 flex flex-wrap gap-2">
-          {product.variants.map((variant, idx) => {
-            const isSelected = idx === selectedIdx;
-            return (
-              <button
-                key={variant.id}
-                type="button"
-                onClick={() => setSelectedIdx(idx)}
-                className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[12.5px] font-semibold transition-colors ${
-                  isSelected
-                    ? 'bg-[#1C1613] text-[#F7F1E7]'
-                    : 'border border-[#1C1613]/20 bg-[#F6EFE4] text-[#1C1613] hover:border-[#A8281C]'
-                }`}
-              >
-                {variant.isStar && (
-                  <Star
-                    className={`h-3 w-3 ${
-                      isSelected ? 'fill-[#C6933E] text-[#C6933E]' : 'fill-[#A8281C] text-[#A8281C]'
-                    }`}
-                    aria-hidden="true"
-                  />
-                )}
-                <span>{variant.label}</span>
-              </button>
-            );
-          })}
-        </div>
-
-        {active.approxWeightNote && (
-          <p className="mt-2.5 text-[12px] font-medium text-[#1E3F31]">
-            {active.approxWeightNote}
-          </p>
-        )}
       </div>
 
-      {/* Precio + CTAs */}
-      <div className="mt-5 border-t border-[#1C1613]/12 pt-4">
-        <div className="flex items-baseline justify-between gap-2">
-          <div>
-            <span className="font-display text-[30px] font-bold leading-none text-[#1C1613]">
-              {formatMXN(active.price)}
-            </span>
-            {active.isPerKg && (
-              <span className="ml-1 font-condensed text-[14px] font-semibold uppercase tracking-wider text-[#5C4F46]">
-                / kg
+      {/* Información */}
+      <div className="flex flex-1 flex-col justify-between p-4 sm:p-5">
+        <div>
+          {categoryLabel && (
+            <p className="text-[11px] font-extrabold uppercase tracking-wider text-[#57514C]">
+              {categoryLabel}
+            </p>
+          )}
+          <h3 className="mt-0.5 font-display text-[23px] font-bold uppercase leading-tight text-[#181412]">
+            {product.name}
+          </h3>
+          <p className="mt-1.5 text-[13.5px] leading-relaxed text-[#57514C]">
+            {product.tagline}
+          </p>
+
+          {/* Pastillas de gramaje */}
+          <div className="mt-3.5 flex flex-wrap gap-1.5">
+            {product.variants.map((variant, idx) => {
+              const isSelected = idx === selectedIdx;
+              return (
+                <button
+                  key={variant.id}
+                  type="button"
+                  onClick={() => setSelectedIdx(idx)}
+                  className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-[12px] font-bold transition-colors ${
+                    isSelected
+                      ? 'bg-[#181412] text-white'
+                      : 'border border-[#E5E0D8] bg-[#F7F5F2] text-[#181412] hover:border-[#C41E1E]'
+                  }`}
+                >
+                  {variant.isStar && (
+                    <Star
+                      className={`h-3 w-3 ${
+                        isSelected
+                          ? 'fill-[#FBBF24] text-[#FBBF24]'
+                          : 'fill-[#D97706] text-[#D97706]'
+                      }`}
+                      aria-hidden="true"
+                    />
+                  )}
+                  <span>{variant.label}</span>
+                </button>
+              );
+            })}
+          </div>
+
+          {(active.approxWeightNote || active.servingsNote) && (
+            <p className="mt-2 text-[12px] font-semibold text-[#14532D]">
+              {active.approxWeightNote || active.servingsNote}
+            </p>
+          )}
+        </div>
+
+        {/* Precio + Acciones */}
+        <div className="mt-4 border-t border-[#E5E0D8] pt-3.5">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <div>
+              {active.compareAtPrice && (
+                <span className="mr-2 text-[13px] font-medium text-[#57514C] line-through">
+                  {formatMXN(active.compareAtPrice)}
+                </span>
+              )}
+              <span className="font-display text-[31px] font-bold leading-none text-[#C41E1E]">
+                {formatMXN(active.price)}
+              </span>
+              {active.isPerKg && (
+                <span className="ml-1 text-[12px] font-bold uppercase text-[#57514C]">
+                  / kg
+                </span>
+              )}
+            </div>
+
+            {savings > 0 && (
+              <span className="rounded-md bg-[#DCFCE7] px-2 py-0.5 text-[11.5px] font-extrabold text-[#14532D]">
+                Ahorras {formatMXN(savings)}
               </span>
             )}
           </div>
-          <a
-            href={quickWa}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-[12.5px] font-semibold text-[#1E3F31] underline decoration-[#C6933E] underline-offset-4 hover:text-[#A8281C]"
-          >
-            Pedir directo
-          </a>
-        </div>
 
-        <button
-          type="button"
-          onClick={handleAdd}
-          className={`mt-3 flex h-11 w-full items-center justify-center gap-2 rounded-full text-[14px] font-semibold transition-colors ${
-            added
-              ? 'bg-[#1E3F31] text-[#F7F1E7]'
-              : 'bg-[#A8281C] text-[#F7F1E7] hover:bg-[#8B1E14]'
-          }`}
-        >
-          {added ? (
-            <>
-              <Check className="h-4 w-4" />
-              Agregado al pedido
-            </>
-          ) : (
-            <>
-              <Plus className="h-4 w-4" />
-              Agregar al pedido
-            </>
-          )}
-        </button>
+          <div className="mt-3 grid grid-cols-2 gap-2">
+            <button
+              type="button"
+              onClick={handleAdd}
+              className={`flex h-10 items-center justify-center gap-1.5 rounded-xl text-[13px] font-bold text-white transition-colors ${
+                added ? 'bg-[#14532D]' : 'bg-[#C41E1E] hover:bg-[#9E1616]'
+              }`}
+            >
+              {added ? (
+                <>
+                  <Check className="h-4 w-4" />
+                  Agregado
+                </>
+              ) : (
+                <>
+                  <Plus className="h-4 w-4" />
+                  Agregar
+                </>
+              )}
+            </button>
+
+            <a
+              href={quickWa}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex h-10 items-center justify-center rounded-xl bg-[#16A34A] px-2 text-[13px] font-bold text-white transition-colors hover:bg-[#15803D]"
+            >
+              Pedir promo
+            </a>
+          </div>
+        </div>
       </div>
     </article>
   );

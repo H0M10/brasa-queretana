@@ -1,9 +1,10 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { CartDrawer } from './components/CartDrawer';
 import { FloatingActions } from './components/FloatingActions';
 import { Footer } from './components/Footer';
 import { Navbar } from './components/Navbar';
+import { SnowfallOverlay } from './components/SnowfallOverlay';
 import { CartProvider } from './context/CartContext';
 import { CatalogPage } from './pages/CatalogPage';
 import { HomePage } from './pages/HomePage';
@@ -19,11 +20,17 @@ function ScrollToTop() {
 }
 
 export function App() {
+  const [snowEnabled, setSnowEnabled] = useState(true);
+
   return (
     <CartProvider>
       <ScrollToTop />
+      <SnowfallOverlay enabled={snowEnabled} />
       <div className="flex min-h-screen flex-col">
-        <Navbar />
+        <Navbar
+          snowEnabled={snowEnabled}
+          onToggleSnow={() => setSnowEnabled((v) => !v)}
+        />
         <main className="flex-1">
           <Routes>
             <Route path="/" element={<HomePage />} />

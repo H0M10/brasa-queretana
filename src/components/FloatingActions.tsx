@@ -5,37 +5,35 @@ import { buildWhatsAppUrl, DISPLAY_PHONE, formatMXN } from '../lib/whatsapp';
 export function FloatingActions() {
   const { totalItems, estimatedTotal, openDrawer } = useCart();
   const waHref = buildWhatsAppUrl(
-    'Hola Brasa Queretana, quiero hacer un pedido de cortes para Querétaro.'
+    'Hola Brasa Queretana, quiero pedir una promo para Querétaro.'
   );
 
   return (
     <>
-      {/* Barra móvil inferior cuando hay artículos en el carrito */}
       {totalItems > 0 && (
-        <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[#C6933E]/35 bg-[#14100E]/95 px-4 py-3 backdrop-blur-md sm:hidden">
+        <div className="fixed inset-x-0 bottom-0 z-30 border-t border-[#E5E0D8] bg-white/95 px-4 py-2.5 shadow-lg backdrop-blur-md sm:hidden">
           <button
             type="button"
             onClick={openDrawer}
-            className="flex h-12 w-full items-center justify-between rounded-full bg-[#A8281C] px-5 text-[#F7F1E7] shadow-lg"
+            className="flex h-12 w-full items-center justify-between rounded-xl bg-[#C41E1E] px-5 text-white shadow"
           >
-            <span className="inline-flex items-center gap-2 text-[14px] font-semibold">
-              <ShoppingBag className="h-4 w-4 text-[#C6933E]" />
+            <span className="inline-flex items-center gap-2 text-[14px] font-bold">
+              <ShoppingBag className="h-4 w-4" />
               Ver pedido ({totalItems})
             </span>
-            <span className="font-display text-[20px] font-bold">
+            <span className="font-display text-[21px] font-bold">
               {formatMXN(estimatedTotal)}
             </span>
           </button>
         </div>
       )}
 
-      {/* Botón flotante WhatsApp */}
       <a
         href={waHref}
         target="_blank"
         rel="noopener noreferrer"
         aria-label={`Pedir por WhatsApp al ${DISPLAY_PHONE}`}
-        className={`fixed right-4 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-[#1F9D55] text-white shadow-[0_10px_28px_rgba(0,0,0,0.45)] ring-2 ring-[#F7F1E7]/20 transition-transform hover:scale-105 ${
+        className={`fixed right-4 z-30 flex h-14 w-14 items-center justify-center rounded-full bg-[#16A34A] text-white shadow-xl ring-2 ring-white transition-transform hover:scale-105 ${
           totalItems > 0 ? 'bottom-20 sm:bottom-6' : 'bottom-5 sm:bottom-6'
         }`}
       >

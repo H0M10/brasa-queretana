@@ -12,12 +12,15 @@ export interface CategoryMeta {
   shortLabel: string;
   eyebrow: string;
   description: string;
+  image: string;
 }
 
 export interface ProductVariant {
   id: string;
   label: string;
   price: number;
+  compareAtPrice?: number;
+  servingsNote?: string;
   isStar?: boolean;
   isPerKg?: boolean;
   approxWeightNote?: string;
@@ -28,8 +31,10 @@ export interface CatalogProduct {
   category: CategoryId;
   name: string;
   tagline: string;
-  detail?: string;
+  image: string;
   badge?: string;
+  promoBadge?: string;
+  isPromoHook?: boolean;
   featuredOnHome?: boolean;
   variants: ProductVariant[];
 }
@@ -37,10 +42,12 @@ export interface CatalogProduct {
 export interface SeasonalCut {
   id: string;
   name: string;
+  compareAtPrice: number;
   pricePerKg: number;
+  promoBadge: string;
+  servingsNote: string;
   weightRange: string;
   description: string;
-  imageNote: string;
 }
 
 export interface PackageLineItem {
@@ -53,17 +60,21 @@ export interface HolidayPackage {
   id: string;
   code: string;
   name: string;
+  badge: string;
   guestsLabel: string;
   minGuests: number;
   maxGuests: number;
   totalMeatLabel: string;
+  compareAtPrice: number;
   price: number;
+  pricePerPerson: number;
+  savingsLabel: string;
+  highlightLine: string;
   image: string;
   imageAlt: string;
   isPopular?: boolean;
   items: PackageLineItem[];
   extraChoices: string[];
-  notes?: string;
 }
 
 export interface FaqTopic {
@@ -80,6 +91,7 @@ export interface Testimonial {
   quote: string;
   author: string;
   context: string;
+  orderTag: string;
 }
 
 export const CATEGORIES: CategoryMeta[] = [
@@ -88,7 +100,8 @@ export const CATEGORIES: CategoryMeta[] = [
     label: 'Las Arracheras',
     shortLabel: 'Arracheras',
     eyebrow: 'Especialidad de la casa',
-    description: 'Suaves, marinadas al punto justo y listas para el asador.',
+    description: 'Suaves, marinadas al punto justo y listas para tocar la parrilla.',
+    image: 'images/cat-arrachera.jpg',
   },
   {
     id: 'cortes-clasicos',
@@ -96,13 +109,15 @@ export const CATEGORIES: CategoryMeta[] = [
     shortLabel: 'Clásicos',
     eyebrow: 'Calidad Select de Monterrey',
     description: 'Porciones individuales empacadas al alto vacío con gran suavidad y jugo.',
+    image: 'images/pkg-nochebuena.jpg',
   },
   {
     id: 'cortes-gruesos',
     label: 'Cortes Gruesos (1.5" a 2.5")',
     shortLabel: 'Cortes Gruesos',
     eyebrow: 'Cocción lenta y sellado · Precio por kg',
-    description: 'Piezas de grosor artesanal para quienes dominan la brasa.',
+    description: 'Piezas de grosor artesanal para quienes dominan el carbón.',
+    image: 'images/pkg-grancena.jpg',
   },
   {
     id: 'para-taco',
@@ -110,13 +125,15 @@ export const CATEGORIES: CategoryMeta[] = [
     shortLabel: 'Para el Taco',
     eyebrow: 'Se llevan bien con la tortilla',
     description: 'Láminas delgadas, cortes jugosos y costillas para compartir al centro.',
+    image: 'images/parrilla-fuego.jpg',
   },
   {
     id: 'embutidos',
     label: 'Embutidos',
     shortLabel: 'Embutidos',
     eyebrow: 'Para abrir apetito en el asador',
-    description: 'Salchiribs, chorizos artesanales, chistorra y salchicha norteña.',
+    description: 'Salchiribs, chorizos artesanales, chistorra y salchicha roja norteña.',
+    image: 'images/pkg-posada.jpg',
   },
   {
     id: 'complementos',
@@ -124,6 +141,7 @@ export const CATEGORIES: CategoryMeta[] = [
     shortLabel: 'Complementos',
     eyebrow: 'Lo que completa la carnita asada',
     description: 'Burgers de arrachera, tuétano, carbón de mezquite y chicharrón norteño.',
+    image: 'images/promo-temporada.jpg',
   },
 ];
 
@@ -131,26 +149,32 @@ export const SEASONAL_CUTS: SeasonalCut[] = [
   {
     id: 'season-pierna-cerdo',
     name: 'Pierna de cerdo',
+    compareAtPrice: 235,
     pricePerKg: 199,
+    promoBadge: '-15% NAVIDAD',
+    servingsNote: 'Rinde 8 a 25 personas según pieza',
     weightRange: 'Piezas de 3 a 10 kg aprox.',
-    description: 'Ideal para hornear, mechar o glasear en cenas navideñas familiares.',
-    imageNote: 'Precio por kilo · peso exacto confirmado antes de tu envío.',
+    description: 'Jugosa y lista para hornear, mechar o glasear en tu cena navideña.',
   },
   {
     id: 'season-cana-filete',
     name: 'Caña de filete',
+    compareAtPrice: 615,
     pricePerKg: 539,
+    promoBadge: '-12% FIN DE AÑO',
+    servingsNote: 'Corte ultra suave para horno o medallones',
     weightRange: 'Piezas de 3 a 5 kg aprox.',
-    description: 'El corte más suave de la res para horno, Wellington o medallones a la brasa.',
-    imageNote: 'Precio por kilo · calidad Select empacada al alto vacío.',
+    description: 'El corte más tierno de la res para Wellington, horno o parrilla.',
   },
   {
     id: 'season-brisket',
     name: 'Brisket',
+    compareAtPrice: 285,
     pricePerKg: 245,
+    promoBadge: '-14% PROMO',
+    servingsNote: 'Rinde 12 a 18 personas ahumado',
     weightRange: 'Piezas de 4 a 7 kg aprox.',
-    description: 'Pecho de res con marmoleo ideal para ahumar a fuego lento en Fin de Año.',
-    imageNote: 'Precio por kilo · cotización exacta por WhatsApp.',
+    description: 'Pecho de res con marmoleo ideal para ahumado lento de Fin de Año.',
   },
 ];
 
@@ -159,11 +183,16 @@ export const HOLIDAY_PACKAGES: HolidayPackage[] = [
     id: 'pkg-nochebuena',
     code: 'Paquete 01',
     name: 'Paquete Nochebuena',
-    guestsLabel: 'Para 7 a 8 personas',
+    badge: 'Ideal en familia',
+    guestsLabel: '7 a 8 personas',
     minGuests: 5,
     maxGuests: 9,
     totalMeatLabel: '3.5 kg de carne',
+    compareAtPrice: 1295,
     price: 1199,
+    pricePerPerson: 150,
+    savingsLabel: 'Ahorras $96',
+    highlightLine: 'Equilibrio perfecto entre T-Bone, Rib Eye, New York y Arrachera.',
     image: 'images/pkg-nochebuena.jpg',
     imageAlt: 'Paquete Nochebuena con T-Bone, Rib Eye, New York, Diezmillo y Arrachera',
     items: [
@@ -183,11 +212,16 @@ export const HOLIDAY_PACKAGES: HolidayPackage[] = [
     id: 'pkg-posada',
     code: 'Paquete 02',
     name: 'Paquete Posada Parrillera',
-    guestsLabel: 'Para 13 a 15 personas',
+    badge: 'MÁS VENDIDO',
+    guestsLabel: '13 a 15 personas',
     minGuests: 10,
     maxGuests: 16,
     totalMeatLabel: '4.75 kg de carne',
+    compareAtPrice: 1920,
     price: 1799,
+    pricePerPerson: 120,
+    savingsLabel: 'Ahorras $121',
+    highlightLine: 'Incluye Porterhouse de 1 kg, Short Rib y Arrachera restaurantera.',
     image: 'images/pkg-posada.jpg',
     imageAlt: 'Paquete Posada Parrillera con Arrachera restaurantera, Short Rib, Rib Eye y Porterhouse',
     isPopular: true,
@@ -208,13 +242,18 @@ export const HOLIDAY_PACKAGES: HolidayPackage[] = [
     id: 'pkg-grancena',
     code: 'Paquete 03',
     name: 'Paquete Gran Cena Navideña',
-    guestsLabel: 'Para 20 a 21 personas',
+    badge: 'TABLA DE REGALO',
+    guestsLabel: '20 a 21 personas',
     minGuests: 17,
     maxGuests: 24,
-    totalMeatLabel: '7.4 kg de carne + tabla de madera',
+    totalMeatLabel: '7.4 kg de carne + tabla',
+    compareAtPrice: 3740,
     price: 3499,
+    pricePerPerson: 167,
+    savingsLabel: 'Ahorras $241 + Tabla',
+    highlightLine: '20 cortes individuales selectos + tabla de picar de madera sin costo.',
     image: 'images/pkg-grancena.jpg',
-    imageAlt: 'Paquete Gran Cena Navideña con 16 cortes premium y tabla de picar de madera',
+    imageAlt: 'Paquete Gran Cena Navideña con cortes premium y tabla de picar de madera',
     items: [
       { qty: 4, name: 'T-Bone', weight: '350 g c/u' },
       { qty: 2, name: 'Short Rib', weight: '400 g c/u' },
@@ -233,109 +272,160 @@ export const HOLIDAY_PACKAGES: HolidayPackage[] = [
 ];
 
 export const CATALOG_PRODUCTS: CatalogProduct[] = [
-  // 1. LAS ARRACHERAS
   {
     id: 'arrachera-res',
     category: 'arracheras',
     name: 'Arrachera de res',
-    tagline: 'La más solicitada, suave y jugosa al primer corte.',
+    tagline: 'Suave, jugosa y sazonada lista para sellar directo al carbón.',
+    image: 'images/cat-arrachera.jpg',
+    badge: 'Top Ventas',
+    promoBadge: '-14% PROMO',
+    isPromoHook: true,
     featuredOnHome: true,
     variants: [
-      { id: 'arr-res-500', label: 'Paq de 500 g', price: 145 },
-      { id: 'arr-res-1kg', label: 'Paq de 1 kg', price: 265 },
-      { id: 'arr-res-1200', label: 'Fajas largas 1.2 kg', price: 299, isStar: true },
+      { id: 'arr-res-500', label: 'Paq 500 g', price: 145, servingsNote: 'Rinde 2 personas' },
+      { id: 'arr-res-1kg', label: 'Paq 1 kg', price: 265, servingsNote: 'Rinde 3–4 personas' },
+      {
+        id: 'arr-res-1200',
+        label: 'Fajas 1.2 kg',
+        price: 299,
+        compareAtPrice: 349,
+        servingsNote: 'Rinde 4–5 personas',
+        isStar: true,
+      },
     ],
   },
   {
     id: 'arrachera-inside-premium',
     category: 'arracheras',
     name: 'Arrachera Inside Premium',
-    tagline: 'Para quienes buscan el corte más fino de arrachera.',
-    badge: 'Selección Premium',
+    tagline: 'Corte fino con marmoleo superior que se deshace en cada taco.',
+    image: 'images/cat-arrachera.jpg',
+    badge: 'Premium',
+    promoBadge: '-13% OFERTA',
     variants: [
-      { id: 'arr-inside-1200', label: 'Paq de 1.2 kg', price: 489, isStar: true },
+      {
+        id: 'arr-inside-1200',
+        label: 'Paq 1.2 kg',
+        price: 489,
+        compareAtPrice: 560,
+        servingsNote: 'Rinde 4–5 personas',
+        isStar: true,
+      },
     ],
   },
   {
     id: 'arrachera-cerdo',
     category: 'arracheras',
     name: 'Arrachera de cerdo',
-    tagline: 'La sorpresa que conquista la parrilla por sabor y suavidad.',
-    variants: [{ id: 'arr-cerdo-1kg', label: 'Paq de 1 kg', price: 185 }],
+    tagline: 'Tierna, rendidora y con sabor sorprendente a la parrilla.',
+    image: 'images/parrilla-fuego.jpg',
+    variants: [
+      { id: 'arr-cerdo-1kg', label: 'Paq 1 kg', price: 185, servingsNote: 'Rinde 3–4 personas' },
+    ],
   },
-
-  // 2. CORTES CLÁSICOS
   {
     id: 'rib-eye',
     category: 'cortes-clasicos',
     name: 'Rib Eye',
-    tagline: 'El clásico con marmoleo generoso que nunca falla.',
+    tagline: 'Ojo de bife con marmoleo generoso y textura mantequillosa.',
+    image: 'images/hero-navidad.jpg',
+    badge: 'Favorito',
+    promoBadge: '-15% OFERTA',
+    isPromoHook: true,
     featuredOnHome: true,
     variants: [
-      { id: 'rib-250', label: 'Pieza de 250 g', price: 139 },
-      { id: 'rib-350', label: 'Pieza de 350 g', price: 190, isStar: true },
+      { id: 'rib-250', label: 'Pieza 250 g', price: 139, servingsNote: 'Porción individual' },
+      {
+        id: 'rib-350',
+        label: 'Pieza 350 g',
+        price: 190,
+        compareAtPrice: 225,
+        servingsNote: 'Corte 1" aprox.',
+        isStar: true,
+      },
     ],
   },
   {
     id: 'new-york',
     category: 'cortes-clasicos',
     name: 'New York',
-    tagline: 'Corte firme, elegante y lleno de carácter en la brasa.',
+    tagline: 'Corte firme de lomo con bordo dorado y sabor intenso a res.',
+    image: 'images/pkg-nochebuena.jpg',
+    promoBadge: '-15% OFERTA',
+    isPromoHook: true,
     featuredOnHome: true,
     variants: [
-      { id: 'ny-250', label: 'Pieza de 250 g', price: 119 },
-      { id: 'ny-350', label: 'Pieza de 350 g', price: 165 },
+      { id: 'ny-250', label: 'Pieza 250 g', price: 119, servingsNote: 'Porción individual' },
+      {
+        id: 'ny-350',
+        label: 'Pieza 350 g',
+        price: 165,
+        compareAtPrice: 195,
+        servingsNote: 'Corte 1" aprox.',
+      },
     ],
   },
   {
     id: 't-bone',
     category: 'cortes-clasicos',
     name: 'T-Bone',
-    tagline: 'Dos texturas en un mismo corte: New York y filete.',
-    variants: [{ id: 'tbone-350', label: 'Pieza de 350 g', price: 149 }],
+    tagline: 'Dos texturas en un corte: New York de un lado y filete del otro.',
+    image: 'images/pkg-posada.jpg',
+    variants: [{ id: 'tbone-350', label: 'Pieza 350 g', price: 149, servingsNote: 'Con hueso en T' }],
   },
   {
     id: 'aguja-nortena',
     category: 'cortes-clasicos',
     name: 'Aguja Norteña',
-    tagline: 'Quien la prueba en el asador, no deja de pedirla.',
-    variants: [{ id: 'aguja-350', label: 'Pieza de 350 g', price: 185 }],
+    tagline: 'Clásico regio con hueso pequeño que conserva todo el jugo.',
+    image: 'images/parrilla-fuego.jpg',
+    variants: [{ id: 'aguja-350', label: 'Pieza 350 g', price: 185, servingsNote: 'Estilo Monterrey' }],
   },
   {
     id: 'diezmillo',
     category: 'cortes-clasicos',
     name: 'Diezmillo',
-    tagline: 'No necesita presentación: suave, rendidor y muy sabroso.',
-    variants: [{ id: 'diezmillo-800', label: 'Pieza de 800 g', price: 315, isStar: true }],
+    tagline: 'Suave, versátil y súper rendidor para tacos o en pieza.',
+    image: 'images/parrilla-fuego.jpg',
+    variants: [
+      { id: 'diezmillo-800', label: 'Pieza 800 g', price: 315, servingsNote: 'Rinde 3 personas', isStar: true },
+    ],
   },
   {
     id: 'short-rib',
     category: 'cortes-clasicos',
     name: 'Short Rib',
-    tagline: 'Marmoleo profundo para disfrutar a cada mordida.',
-    variants: [{ id: 'shortrib-400', label: 'Pieza de 400 g', price: 195, isStar: true }],
+    tagline: 'Costilla cargada con veteado profundo para brasa o braseado.',
+    image: 'images/hero-navidad.jpg',
+    variants: [
+      { id: 'shortrib-400', label: 'Pieza 400 g', price: 195, servingsNote: 'Alto marmoleo', isStar: true },
+    ],
   },
   {
     id: 'top-sirloin',
     category: 'cortes-clasicos',
     name: 'Top Sirloin',
-    tagline: 'Clásico de clásicos, magro y jugoso a fuego medio.',
-    variants: [{ id: 'sirloin-400', label: 'Pieza de 400 g', price: 185 }],
+    tagline: 'Corte magro y jugoso, ideal para quienes prefieren poca grasa.',
+    image: 'images/pkg-nochebuena.jpg',
+    variants: [{ id: 'sirloin-400', label: 'Pieza 400 g', price: 185, servingsNote: 'Corte magro' }],
   },
-
-  // 3. CORTES GRUESOS
   {
     id: 'cowboy-steak',
     category: 'cortes-gruesos',
     name: 'Cowboy Steak',
-    tagline: 'Con hueso de costilla. Piezas de 1 a 1.6 kg aprox.',
+    tagline: 'Rib Eye grueso con hueso de costilla · piezas de 1 a 1.6 kg aprox.',
+    image: 'images/pkg-grancena.jpg',
     badge: '1.5" a 2.5"',
+    promoBadge: '-13% PROMO',
+    isPromoHook: true,
     featuredOnHome: true,
     variants: [
       {
         id: 'cowboy-kg',
         label: 'Precio por kg',
         price: 539,
+        compareAtPrice: 620,
         isStar: true,
         isPerKg: true,
         approxWeightNote: 'Piezas de 1 a 1.6 kg aprox.',
@@ -346,13 +436,18 @@ export const CATALOG_PRODUCTS: CatalogProduct[] = [
     id: 'picanha',
     category: 'cortes-gruesos',
     name: 'Picaña',
-    tagline: 'Pieza completa con su tapa de grasa. De 1 a 2 kg aprox.',
+    tagline: 'Pieza completa con tapa de grasa crujiente · de 1 a 2 kg aprox.',
+    image: 'images/promo-temporada.jpg',
+    badge: 'Para compartir',
+    promoBadge: '-13% PROMO',
+    isPromoHook: true,
     featuredOnHome: true,
     variants: [
       {
         id: 'picanha-kg',
         label: 'Precio por kg',
         price: 519,
+        compareAtPrice: 595,
         isPerKg: true,
         approxWeightNote: 'Piezas de 1 a 2 kg aprox.',
       },
@@ -362,7 +457,8 @@ export const CATALOG_PRODUCTS: CatalogProduct[] = [
     id: 'rib-eye-roll',
     category: 'cortes-gruesos',
     name: 'Rib Eye Roll',
-    tagline: 'Grosor de 1.5", piezas de ~600 g aprox. Pura suavidad.',
+    tagline: 'Grosor de 1.5", piezas de ~600 g aprox. Pura suavidad sin hueso.',
+    image: 'images/hero-navidad.jpg',
     badge: '1.5"',
     variants: [
       {
@@ -379,7 +475,8 @@ export const CATALOG_PRODUCTS: CatalogProduct[] = [
     id: 'porterhouse',
     category: 'cortes-gruesos',
     name: 'Porterhouse',
-    tagline: 'Cortados en piezas cercanas a 1 kg con amplio filete.',
+    tagline: 'Piezas cercanas a 1 kg con generosa porción de filete tierno.',
+    image: 'images/pkg-posada.jpg',
     variants: [
       {
         id: 'porter-kg',
@@ -395,7 +492,8 @@ export const CATALOG_PRODUCTS: CatalogProduct[] = [
     id: 'costillar-rib-eye',
     category: 'cortes-gruesos',
     name: 'Costillar de Rib Eye',
-    tagline: 'Para cocción lenta a la vuelta y vuelta. Piezas de ~2.5 kg aprox.',
+    tagline: 'Ideal para cocción lenta en asador · piezas de ~2.5 kg aprox.',
+    image: 'images/pkg-grancena.jpg',
     variants: [
       {
         id: 'costillar-kg',
@@ -406,117 +504,164 @@ export const CATALOG_PRODUCTS: CatalogProduct[] = [
       },
     ],
   },
-
-  // 4. PARA EL TACO Y LA PARRILLA
   {
     id: 'picanha-cerdo-rebanada',
     category: 'para-taco',
     name: 'Picaña rebanada de cerdo',
-    tagline: 'Corte tierno y sabroso ideal para taquear en minutos.',
-    variants: [{ id: 'picanha-cerdo-1kg', label: 'Paq de 1 kg', price: 195, isStar: true }],
+    tagline: 'Láminas suaves listas para taquear en minutos.',
+    image: 'images/cat-arrachera.jpg',
+    variants: [
+      { id: 'picanha-cerdo-1kg', label: 'Paq 1 kg', price: 195, servingsNote: 'Rinde 4 personas', isStar: true },
+    ],
   },
   {
     id: 'tocineta',
     category: 'para-taco',
     name: 'Tocineta',
-    tagline: 'Panceta marinada: grasita y carnita cortada en láminas.',
+    tagline: 'Panceta marinada cortada en láminas con balance perfecto.',
+    image: 'images/parrilla-fuego.jpg',
     variants: [
-      { id: 'tocineta-500', label: 'Paq de 500 g', price: 119 },
-      { id: 'tocineta-1kg', label: 'Paq de 1 kg', price: 219 },
+      { id: 'tocineta-500', label: 'Paq 500 g', price: 119 },
+      { id: 'tocineta-1kg', label: 'Paq 1 kg', price: 219 },
     ],
   },
   {
     id: 'gaonera-rib-eye',
     category: 'para-taco',
     name: 'Gaonera de Rib Eye',
-    tagline: 'Rib Eye en láminas muy delgadas de sabor inolvidable.',
+    tagline: 'Rib Eye en láminas delgadas que se sellan en segundos.',
+    image: 'images/cat-arrachera.jpg',
+    promoBadge: '-13% OFERTA',
+    isPromoHook: true,
     featuredOnHome: true,
     variants: [
-      { id: 'gaonera-500', label: 'Paq de 500 g', price: 279 },
-      { id: 'gaonera-1kg', label: 'Paq de 1 kg', price: 549, isStar: true },
+      { id: 'gaonera-500', label: 'Paq 500 g', price: 279, servingsNote: '8–10 tacos grandes' },
+      {
+        id: 'gaonera-1kg',
+        label: 'Paq 1 kg',
+        price: 549,
+        compareAtPrice: 629,
+        servingsNote: '18–20 tacos grandes',
+        isStar: true,
+      },
     ],
   },
   {
     id: 'bistec-parrillero',
     category: 'para-taco',
     name: 'Bistec parrillero',
-    tagline: 'Pierna de cerdo en corte grueso y marinado norteño.',
-    variants: [{ id: 'bistec-1kg', label: 'Paq de 1 kg', price: 185 }],
+    tagline: 'Pierna de cerdo en corte grueso con marinado norteño.',
+    image: 'images/parrilla-fuego.jpg',
+    variants: [{ id: 'bistec-1kg', label: 'Paq 1 kg', price: 185, servingsNote: 'Rinde 4 personas' }],
   },
   {
     id: 'costilla-y-flecha',
     category: 'para-taco',
     name: 'Costilla y flecha',
-    tagline: 'Grasita, carnita y huesitos dorados directo al comal o brasa.',
-    variants: [{ id: 'costilla-flecha-1kg', label: 'Paq de 1 kg', price: 265 }],
+    tagline: 'Dorada a fuego medio con huesito y grasita sabrosa.',
+    image: 'images/parrilla-fuego.jpg',
+    variants: [{ id: 'costilla-flecha-1kg', label: 'Paq 1 kg', price: 265 }],
   },
   {
     id: 'costillas-baby-back',
     category: 'para-taco',
     name: 'Costillas Baby Back',
-    tagline: 'Tiernas y perfectas para salsa BBQ o rub seco en Navidad.',
-    variants: [{ id: 'baby-back-1kg', label: 'Paq de 1 kg', price: 215, isStar: true }],
+    tagline: 'Tiernas y listas para salsa BBQ o rub navideño al horno.',
+    image: 'images/promo-temporada.jpg',
+    promoBadge: '-14% PROMO',
+    isPromoHook: true,
+    variants: [
+      {
+        id: 'baby-back-1kg',
+        label: 'Paq 1 kg',
+        price: 215,
+        compareAtPrice: 249,
+        servingsNote: 'Rinde 3–4 personas',
+        isStar: true,
+      },
+    ],
   },
-
-  // 5. EMBUTIDOS
   {
     id: 'salchiribs',
     category: 'embutidos',
     name: 'Salchiribs',
     tagline: 'Embutido ahumado con hueso de costilla para sostenerlo.',
+    image: 'images/parrilla-fuego.jpg',
+    promoBadge: '-14% PROMO',
     variants: [
-      { id: 'salchiribs-500', label: 'Paq de 500 g', price: 125 },
-      { id: 'salchiribs-1kg', label: 'Paq de 1 kg', price: 219, isStar: true },
+      { id: 'salchiribs-500', label: 'Paq 500 g', price: 125 },
+      {
+        id: 'salchiribs-1kg',
+        label: 'Paq 1 kg',
+        price: 219,
+        compareAtPrice: 255,
+        isStar: true,
+      },
     ],
   },
   {
     id: 'chorizo',
     category: 'embutidos',
     name: 'Chorizo artesanal',
-    tagline: 'Elige tu estilo: verde, rojo, argentino o brasileño.',
-    variants: [{ id: 'chorizo-500', label: 'Paq de 500 g', price: 89 }],
+    tagline: 'Elige variedad: verde, rojo, argentino o brasileño.',
+    image: 'images/parrilla-fuego.jpg',
+    variants: [{ id: 'chorizo-500', label: 'Paq 500 g', price: 89 }],
   },
   {
     id: 'chistorra',
     category: 'embutidos',
     name: 'Chistorra',
-    tagline: 'Dorada en plancha o parrilla para empezar la reunión.',
+    tagline: 'Crujiente por fuera y jugosa para abrir el apetito.',
+    image: 'images/parrilla-fuego.jpg',
     variants: [
-      { id: 'chistorra-500', label: 'Paq de 500 g', price: 140 },
-      { id: 'chistorra-1kg', label: 'Paq de 1 kg', price: 245, isStar: true },
+      { id: 'chistorra-500', label: 'Paq 500 g', price: 140 },
+      { id: 'chistorra-1kg', label: 'Paq 1 kg', price: 245, isStar: true },
     ],
   },
   {
     id: 'salchicha-asar',
     category: 'embutidos',
     name: 'Salchicha para asar',
-    tagline: 'La clásica salchicha roja norteña para asador.',
-    variants: [{ id: 'salchicha-500', label: 'Paq de 500 g', price: 75 }],
+    tagline: 'La clásica salchicha roja norteña indispensable en la parrilla.',
+    image: 'images/parrilla-fuego.jpg',
+    variants: [{ id: 'salchicha-500', label: 'Paq 500 g', price: 75 }],
   },
-
-  // 6. HAMBURGUESAS Y COMPLEMENTOS
   {
     id: 'hamburguesa-arrachera',
     category: 'complementos',
     name: 'Hamburguesa de arrachera',
-    tagline: 'Puntas de arrachera directo al molino · 150 g cada pieza.',
-    variants: [{ id: 'burger-8pz', label: 'Paq de 8 piezas', price: 245, isStar: true }],
+    tagline: 'Puntas de arrachera directo al molino · 150 g por pieza (1.2 kg).',
+    image: 'images/pkg-posada.jpg',
+    promoBadge: '-14% PROMO',
+    isPromoHook: true,
+    variants: [
+      {
+        id: 'burger-8pz',
+        label: 'Paq 8 piezas',
+        price: 245,
+        compareAtPrice: 285,
+        servingsNote: '8 burgers de 150 g',
+        isStar: true,
+      },
+    ],
   },
   {
     id: 'carne-res-premium',
     category: 'complementos',
     name: 'Carne de res molida premium 80/20',
-    tagline: 'Mix de sirloin y pulpas, balance perfecto de jugo y sabor.',
-    variants: [{ id: 'molida-500', label: 'Paq de 500 g', price: 155 }],
+    tagline: 'Mix de sirloin y pulpas con la proporción ideal de jugo.',
+    image: 'images/pkg-nochebuena.jpg',
+    variants: [{ id: 'molida-500', label: 'Paq 500 g', price: 155 }],
   },
   {
     id: 'tocino',
     category: 'complementos',
     name: 'Tocino',
-    tagline: 'Generoso y ahumado para hamburguesas, espárragos o papas.',
+    tagline: 'Rebanado grueso y ahumado para acompañar burgers o guarniciones.',
+    image: 'images/parrilla-fuego.jpg',
     variants: [
-      { id: 'tocino-250', label: 'Paq de 250 g', price: 75 },
-      { id: 'tocino-1kg', label: 'Paq de 1 kg', price: 255 },
+      { id: 'tocino-250', label: 'Paq 250 g', price: 75 },
+      { id: 'tocino-1kg', label: 'Paq 1 kg', price: 255 },
     ],
   },
   {
@@ -524,23 +669,48 @@ export const CATALOG_PRODUCTS: CatalogProduct[] = [
     category: 'complementos',
     name: 'Tuétano',
     tagline: 'Canoas listas para sazonar con sal en grano sobre la brasa.',
+    image: 'images/pkg-nochebuena.jpg',
     variants: [{ id: 'tuetano-500', label: 'Par de 500 g', price: 95 }],
   },
   {
     id: 'carbon-mezquite',
     category: 'complementos',
     name: 'Carbón de mezquite',
-    tagline: 'Encendido parejo, brasa duradera y aroma norteño auténtico.',
+    tagline: 'Encendido rápido, brasa duradera y aroma norteño.',
+    image: 'images/pkg-grancena.jpg',
     variants: [{ id: 'carbon-3kg', label: 'Bolsa de 3 kg', price: 125 }],
   },
   {
     id: 'chicharron-ramos',
     category: 'complementos',
     name: 'Chicharrón estilo norteño (La Ramos)',
-    tagline: 'Pork belly crujiente listo para botana con guacamole.',
+    tagline: 'Pork belly crujiente estilo Monterrey listo para guacamole.',
+    image: 'images/promo-temporada.jpg',
     badge: 'Favorito Regio',
-    variants: [{ id: 'chicharron-500', label: 'Paq de 500 g', price: 325, isStar: true }],
+    promoBadge: '-12% PROMO',
+    variants: [
+      {
+        id: 'chicharron-500',
+        label: 'Paq 500 g',
+        price: 325,
+        compareAtPrice: 369,
+        servingsNote: 'Botana para 5–6 pers',
+        isStar: true,
+      },
+    ],
   },
+];
+
+export const QUERETARO_COLONIAS = [
+  'Juriquilla',
+  'Zibatá',
+  'El Refugio',
+  'Álamos / Carretas',
+  'Centro Histórico',
+  'Milenio III / Cimatario',
+  'Corregidora / El Pueblito',
+  'Tejeda / Candiles',
+  'Jurica / Altozano',
 ];
 
 export const QUERETARO_ZONES: { zone: string; areas: string; eta: string }[] = [
@@ -557,7 +727,7 @@ export const QUERETARO_ZONES: { zone: string; areas: string; eta: string }[] = [
   {
     zone: 'Norte y Zona Moderna',
     areas: 'Juriquilla, Altozano, El Refugio, Zibatá, Zakia, Sonterra',
-    eta: 'Programación diaria y fines de semana',
+    eta: 'Rutas diarias y fines de semana',
   },
 ];
 
@@ -632,20 +802,23 @@ export const TESTIMONIALS: Testimonial[] = [
     quote:
       'Pedimos el Paquete Gran Cena para el 24 en Juriquilla. Llegó todo al alto vacío, súper bien etiquetado y los Rib Eye quedaron mantequilla en el asador.',
     author: 'Mariana G.',
-    context: 'Cena de Navidad · Juriquilla, Qro.',
+    context: 'Juriquilla, Querétaro',
+    orderTag: 'Paquete Gran Cena Navideña',
   },
   {
     id: 't2',
     quote:
       'Por WhatsApp me confirmaron el peso exacto de una picaña y un brisket antes de mandar el repartidor a Álamos. Puntuales y excelente trato.',
     author: 'Luis Fernando R.',
-    context: 'Pedido de Fin de Año · Álamos, Qro.',
+    context: 'Álamos, Querétaro',
+    orderTag: 'Picaña + Brisket',
   },
   {
     id: 't3',
     quote:
-      'La arrachera en fajas largas y las salchiribs salvaron nuestra posada en Zibatá. Súper rendidor el paquete y precio justo para la calidad.',
+      'La arrachera en fajas largas y las salchiribs salvaron nuestra posada en Zibatá. Súper rendidor el paquete y mucho mejor precio que en boutique.',
     author: 'Familia Torres',
-    context: 'Posada familiar · Zibatá, Qro.',
+    context: 'Zibatá, Querétaro',
+    orderTag: 'Paquete Posada Parrillera',
   },
 ];
